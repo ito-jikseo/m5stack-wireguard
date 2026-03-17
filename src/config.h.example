@@ -1,0 +1,48 @@
+#pragma once
+
+// =============================================
+// WiFi Configuration
+// =============================================
+#define WIFI_SSID           "your-ssid"
+#define WIFI_PASSWORD       "your-password"
+
+// =============================================
+// WireGuard Configuration
+// =============================================
+
+// Client (this device)
+#define WG_LOCAL_IP         "10.0.0.2"
+#define WG_PRIVATE_KEY      "YOUR_CLIENT_PRIVATE_KEY_BASE64="
+
+// Server (peer)
+#define WG_PEER_PUBLIC_KEY  "YOUR_SERVER_PUBLIC_KEY_BASE64="
+#define WG_PRESHARED_KEY    "YOUR_PRESHARED_KEY_BASE64="
+#define WG_PEER_ENDPOINT    "vpn.example.com"
+#define WG_PEER_PORT        51820
+
+// Tunnel settings
+#define WG_ALLOWED_IPS      "0.0.0.0/0"    // Full tunnel
+#define WG_DNS              "1.1.1.1"       // DNS server inside tunnel (optional)
+#define WG_KEEPALIVE        25              // PersistentKeepalive in seconds (0 = disabled)
+#define WG_MTU              1420            // Tunnel MTU (default WireGuard: 1420)
+
+// =============================================
+// NTP Configuration
+// =============================================
+#define NTP_SERVER          "pool.ntp.org"
+#define NTP_GMT_OFFSET      0               // GMT offset in seconds
+#define NTP_DAYLIGHT_OFFSET 0               // Daylight saving offset in seconds
+
+// =============================================
+// Test endpoint (internal VPN resource)
+// =============================================
+#define VPN_TEST_URL        "http://10.0.0.1/status"
+
+// =============================================
+// Display / Behavior
+// =============================================
+#define SCREEN_BRIGHTNESS   128
+#define PING_INTERVAL_MS    60000           // Ping every 60s
+#define IP_CHECK_URL        "http://ifconfig.me/ip"
+#define WIFI_RETRY_MS       30000           // WiFi reconnect interval
+#define WG_RETRY_MS         60000           // WireGuard reconnect interval
